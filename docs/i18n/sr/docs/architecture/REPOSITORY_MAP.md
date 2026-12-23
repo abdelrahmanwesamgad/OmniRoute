@@ -478,7 +478,7 @@ scripts/
 
 ## `config/` — верзионисана конфигурација и стање капије
 
-| Пут                                      | Сврха                                                                                                                                 |
+| Пут                                      | сврха                                                                                                                                 |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `i18n.json` / `i18n-schema.json`         | Подржани локалитети (извор броја језика) и њихова шема                                                                                |
 | `payloadRules.json`                      | Правила упстреам корисног оптерећења (`open-sse/services/payloadRules.ts`)                                                            |
@@ -491,7 +491,6 @@ scripts/
 | `quality/eslint-suppressions.json`       | Замрзнуте ESLint потискивања које примењује `npm run lint`                                                                            |
 | `quality/gate-manifest.json`             | `scripts/quality/gate-manifest.mjs` је проверио манифест капије                                                                       |
 | `quality/vitest-exclusions.json`         | Карантински инвентар за `vitest.quarantine.config.ts`                                                                                 |
-| `quality/skill-templates/`               | Канонске SKILL.md шаблоне проверио је `scripts/quality/check-skill-contract.mjs`                                                      |
 | `quality/release-acceptance.schema.json` | Шема доказа о ослобађању и прихватању — види [QUALITY_EVIDENCE_CONTRACT.мд](QUALITY_EVIDENCE_CONTRACT.md)                             |
 | `release/`                               | Усклађивање дневника промена и изворни манифест врек-јс, инвентар лиценце и обавештења                                                |
 

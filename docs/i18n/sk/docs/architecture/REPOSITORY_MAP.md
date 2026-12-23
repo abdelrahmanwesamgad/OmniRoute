@@ -486,14 +486,13 @@ Súpis brány a zásady: [QUALITY_GATES.md](QUALITY_GATES.md).
 | `payloadRules.json`                      | Upstream pravidlá užitočného zaťaženia (`open-sse/services/payloadRules.ts`)                                                 |
 | `cli-tools-manifest.json`                | Prejav integrovateľných nástrojov CLI (`bin/cli/cli-manifest.mjs`)                                                           |
 | `alibaba-free-tier-allowlist.json`       | Alibaba zoznam povolených modelov voľnej úrovne                                                                              |
-| `ci/toolchain.json`                      | verzie nástrojov CI                                                                                                          |
+| `ci/toolchain.json`                      | verzie CI toolchain                                                                                                          |
 | `quality/quality-baseline.json`          | Základná línia multimetrickej račne (pokrytie, varovania, duplikácia, ...)                                                   |
 | `quality/*-baseline.json`                | Zmrazené základné čiary pre jednotlivé brány (zložitosť, duplikácia, veľkosť súboru, rezy na kontrolu typu, testovanie, ...) |
 | `quality/*-allowlist.json`               | Zoznamy povolených brán (závislosti, licencie, pripisovanie AI, testy zabudnutých súrodencov, ...)                           |
 | `quality/eslint-suppressions.json`       | Zmrazené potlačenia ESLint aplikované pomocou `npm run lint`                                                                 |
 | `quality/gate-manifest.json`             | Manifest brány skontrolovaný `scripts/quality/gate-manifest.mjs`                                                             |
 | `quality/vitest-exclusions.json`         | Karanténny inventár pre `vitest.quarantine.config.ts`                                                                        |
-| `quality/skill-templates/`               | Kanonické šablóny SKILL.md skontrolované `scripts/quality/check-skill-contract.mjs`                                          |
 | `quality/release-acceptance.schema.json` | Schéma dôkazov o uvoľnení a prijatí — pozri [QUALITY_EVIDENCE_CONTRACT.md](QUALITY_EVIDENCE_CONTRACT.md)                     |
 | `release/`                               | Odsúhlasenia protokolu zmien a natívny manifest wreq-js, inventár licencií a upozornenia                                     |
 

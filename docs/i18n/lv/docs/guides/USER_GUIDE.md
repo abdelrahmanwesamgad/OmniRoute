@@ -431,10 +431,10 @@ omniroute autostart disable
 
 Kad jums vairs nav nepieciešams OmniRoute, mēs piedāvājam divus ātrus skriptus tīrai noņemšanai:
 
-| Pavēli                   | Darbība                                                                                            |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| `npm run uninstall`      | Noņem sistēmas lietotni, bet** saglabā jūsu DB un konfigurācijas** `~/.omniroute`.                 |
-| `npm run uninstall:full` | Programma AND tiek neatgriezeniski noņemta** dzēš visas konfigurācijas, atslēgas un datu bāzes** . |
+| Pavēli                   | Darbība                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `npm run uninstall`      | Noņem sistēmas lietotni, bet** saglabā jūsu DB un konfigurācijas** `~/.omniroute`.                |
+| `npm run uninstall:full` | Tiek neatgriezeniski noņemta lietotne AND** dzēš visas konfigurācijas, atslēgas un datu bāzes** . |
 
 > Piezīme. Lai palaistu šīs komandas, dodieties uz OmniRoute projekta mapi (ja to klonējāt) un palaidiet tās. Alternatīvi, ja tā ir instalēta globāli, varat vienkārši palaist `npm uninstall -g omniroute`.
 
@@ -608,28 +608,29 @@ post_install() {
 
 ### Vides mainīgie
 
-| Mainīgs                                 | Noklusējums              | Apraksts                                                                                                                                                                     |
-| --------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JWT_SECRET`                            | _(automātiski ģenerēts)_ | JWT parakstīšanas slepenais — automātiski ģenerēts pirmajā palaišanas reizē un saglabājies līdz `server.env`; iestatiet to tieši, ja datu direktorijs ir īslaicīgs           |
-| `INITIAL_PASSWORD`                      | _(atiestatīts)_          | Pirmā pieteikšanās parole. npm/source instalācijas sākas ar `CHANGEME`: nomainiet to. Atiestatīts: iekļaušanas vednis                                                        |
-| `DATA_DIR`                              | `~/.omniroute`           | Datu direktorijs (db, lietojums, žurnāli)                                                                                                                                    |
-| `PORT`                                  | ietvara noklusējuma      | Servisa ports (`20128` piemēros)                                                                                                                                             |
-| `HOSTNAME`                              | ietvara noklusējuma      | Saistīt saimniekdatoru (Docker noklusējuma vērtība ir `0.0.0.0`)                                                                                                             |
-| `NODE_ENV`                              | izpildlaika noklusējuma  | Iestatiet `production` izvietošanai                                                                                                                                          |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128` | Publisks bāzes URL tika parādīts informācijas panelī un pakļauts serverim (aizstāj mantoto `BASE_URL`)                                                                       |
-| `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`  | Mākoņa sinhronizācijas beigu punkta bāzes URL (aizstāj mantoto `CLOUD_URL`)                                                                                                  |
-| `API_KEY_SECRET`                        | _(automātiski ģenerēts)_ | HMAC noslēpums ģenerētajām API atslēgām — automātiski ģenerēts pirmajā palaišanas reizē un saglabāts līdz `server.env`                                                       |
-| `REQUIRE_API_KEY`                       | `false`                  | Ieviest API nesēja `/v1/*`                                                                                                                                                   |
-| `ALLOW_API_KEY_REVEAL`                  | `false`                  | Ļaujiet autentificētiem informācijas paneļa lietotājiem pēc pieprasījuma atklāt visas saglabātās API atslēgas vērtības                                                       |
-| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES` | `70`                     | Servera puses atsvaidzināšanas kadence kešatmiņā saglabātajiem pakalpojumu sniedzēja ierobežojumu datiem; UI atsvaidzināšanas pogas joprojām aktivizē manuālo sinhronizāciju |
-| `DISABLE_SQLITE_AUTO_BACKUP`            | `false`                  | Atspējot automātiskos SQLite momentuzņēmumus pirms writes/import/restore; manuālās dublējumkopijas joprojām darbojas                                                         |
-| `APP_LOG_TO_FILE`                       | `true`                   | Iespējo lietojumprogrammu un audita žurnāla izvadi diskā                                                                                                                     |
-| `AUTH_COOKIE_SECURE`                    | `false`                  | Piespiedu `Secure` autentifikācijas sīkfails (aiz HTTPS reversā starpniekservera)                                                                                            |
-| `CLOUDFLARED_BIN`                       | atiestatīts              | Pārvaldītās lejupielādes vietā izmantojiet esošu `cloudflared` bināro failu                                                                                                  |
-| `CLOUDFLARED_PROTOCOL`                  | `http2`                  | Transports pārvaldītiem ātrajiem tuneļiem (`http2`, `quic` vai `auto`)                                                                                                       |
-| `OMNIROUTE_MEMORY_MB`                   | `512`                    | Node.js kaudzes ierobežojums MB                                                                                                                                              |
-| `PROMPT_CACHE_MAX_SIZE`                 | `50`                     | Maksimālais tūlītējais kešatmiņas ieraksts                                                                                                                                   |
-| `SEMANTIC_CACHE_MAX_SIZE`               | `100`                    | Maksimālais semantiskās kešatmiņas ieraksts                                                                                                                                  |
+| Mainīgs                                        | Noklusējums                                      | Apraksts                                                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JWT_SECRET`                                   | _(automātiski ģenerēts)_                         | JWT parakstīšanas slepenais — automātiski ģenerēts pirmajā palaišanas reizē un saglabājies līdz `server.env`; iestatiet to tieši, ja datu direktorijs ir īslaicīgs           |
+| `INITIAL_PASSWORD`                             | _(atiestatīts)_                                  | Pirmā pieteikšanās parole. `.env.example` tukšs, tāpēc npm/source instalēšana sākas bez tā, un ieslēgšanas vednis to pieprasa                                                |
+| `DATA_DIR`                                     | `~/.omniroute`                                   | Datu direktorijs (db, lietojums, žurnāli)                                                                                                                                    |
+| `PORT`                                         | ietvara noklusējuma                              | Servisa ports (`20128` piemēros)                                                                                                                                             |
+| `HOSTNAME`                                     | ietvara noklusējuma                              | Saistīt saimniekdatoru (Docker noklusējuma vērtība ir `0.0.0.0`)                                                                                                             |
+| `NODE_ENV`                                     | izpildlaika noklusējuma                          | Iestatiet `production` izvietošanai                                                                                                                                          |
+| `NEXT_PUBLIC_BASE_URL`                         | `http://localhost:20128`                         | Publisks bāzes URL tika parādīts informācijas panelī un pakļauts serverim (aizstāj mantoto `BASE_URL`)                                                                       |
+| `NEXT_PUBLIC_CLOUD_URL`                        | `https://omniroute.dev`                          | Mākoņa sinhronizācijas beigu punkta bāzes URL (aizstāj mantoto `CLOUD_URL`)                                                                                                  |
+| `API_KEY_SECRET`                               | _(automātiski ģenerēts)_                         | HMAC noslēpums ģenerētajām API atslēgām — automātiski ģenerēts pirmajā palaišanas reizē un saglabāts līdz `server.env`                                                       |
+| `REQUIRE_API_KEY`                              | `false`                                          | Ieviest API nesēja `/v1/*`                                                                                                                                                   |
+| `ALLOW_API_KEY_REVEAL`                         | `false`                                          | Ļaujiet autentificētiem informācijas paneļa lietotājiem pēc pieprasījuma atklāt visas saglabātās API atslēgas vērtības                                                       |
+| `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES`        | `70`                                             | Servera puses atsvaidzināšanas kadence kešatmiņā saglabātajiem pakalpojumu sniedzēja ierobežojumu datiem; UI atsvaidzināšanas pogas joprojām aktivizē manuālo sinhronizāciju |
+| `PROVIDER_LIMITS_APIKEY_SYNC_INTERVAL_MINUTES` | _(seko `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES`)_ | Servera puses atsvaidzināšanas kadence kešatmiņā saglabātajam nodrošinātājam Ierobežo datus API atslēgas (nav OAuth) savienojumiem; unset seko OAuth intervālam              |
+| `DISABLE_SQLITE_AUTO_BACKUP`                   | `false`                                          | Atspējot automātiskos SQLite momentuzņēmumus pirms writes/import/restore; manuālās dublējumkopijas joprojām darbojas                                                         |
+| `APP_LOG_TO_FILE`                              | `true`                                           | Iespējo lietojumprogrammu un audita žurnāla izvadi diskā                                                                                                                     |
+| `AUTH_COOKIE_SECURE`                           | `false`                                          | Piespiedu `Secure` autentifikācijas sīkfails (aiz HTTPS reversā starpniekservera)                                                                                            |
+| `CLOUDFLARED_BIN`                              | atiestatīts                                      | Pārvaldītās lejupielādes vietā izmantojiet esošu `cloudflared` bināro failu                                                                                                  |
+| `CLOUDFLARED_PROTOCOL`                         | `http2`                                          | Transports pārvaldītiem ātrajiem tuneļiem (`http2`, `quic` vai `auto`)                                                                                                       |
+| `OMNIROUTE_MEMORY_MB`                          | `512`                                            | Node.js kaudzes ierobežojums MB                                                                                                                                              |
+| `PROMPT_CACHE_MAX_SIZE`                        | `50`                                             | Maksimālais tūlītējais kešatmiņas ieraksts                                                                                                                                   |
+| `SEMANTIC_CACHE_MAX_SIZE`                      | `100`                                            | Maksimālais semantiskās kešatmiņas ieraksts                                                                                                                                  |
 
 Lai iegūtu pilnu atsauci uz vides mainīgo, skatiet [README](../README.md).
 
@@ -640,9 +641,9 @@ Lai iegūtu pilnu atsauci uz vides mainīgo, skatiet [README](../README.md).
 <details>
 <summary><b>Skatīt visus pieejamos modeļus</b></summary>
 
-> Tālāk esošais saraksts ir izveidots no `open-sse/config/providerRegistry.ts` versijai 3.8.0. Mākoņkatalogi (Gemini, OpenRouter u.c.) tiek dinamiski sinhronizēti —, lai atvērtu pilnu tiešraides katalogu** Dashboard → Providers → [provider] → Pieejamie modeļi** vai zvaniet uz `GET /api/models/catalog`.
+> Tālāk esošais saraksts ir izveidots no `open-sse/config/providerRegistry.ts` versijai 3.8.0. Mākoņkatalogi (Gemini, OpenRouter utt.) tiek dinamiski sinhronizēti —, lai atvērtu pilnu tiešraides katalogu** Dashboard → Providers → [provider] → Pieejamie modeļi** vai zvaniet uz `GET /api/models/catalog`.
 >
-> Ja pakalpojumu sniedzēja iebūvētais saraksts ir novirzījies, izmantojiet** Importēt no /models** šajā lapā (vai iespējojiet** Automātiskā sinhronizācija** ), lai izvilktu tiešraides augšupvērsto katalogu. Tas tika pārbaudīts 3.8.50 versijā LLM7.io (`gemini-3.1-flash-lite`) un UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Apputeksnēšanas anonīmā piekļuve saglabājās ierobežota augštecē tās pašas pārbaudes laikā.
+> Ja pakalpojumu sniedzēja iebūvētais saraksts ir novirzījies, izmantojiet** Importēt no /models** šajā lapā (vai iespējojiet** Automātiskā sinhronizācija** ), lai izvilktu tiešraides augšupvērsto katalogu. Tas tika pārbaudīts 3.8.50 versijā LLM7.io (`gemini-3.1-flash-lite`) un UncloseAI (`solidrust/Hermes-3-Llama-3.1-8B-AWQ`); Apputeksnēšanas anonīmā piekļuve bija ierobežota augšup pa straumi tās pašas pārbaudes laikā.
 
 **Claude kods (`cc/`)** — Pro/Max OAuth: `cc/claude-opus-4-8`, `cc/claude-opus-4-7`, `cc/claude-opus-4-6`, `cc/claude-opus-4-5-20251101`, `cc/claude-sonnet-4-6`, `cc/claude-sonnet-4-5-20250929`, `cc/claude-haiku-4-5-20251001`
 
@@ -666,7 +667,7 @@ Lai iegūtu pilnu atsauci uz vides mainīgo, skatiet [README](../README.md).
 
 **xAI (`xai/`)** — Grok dzimtā: `xai/grok-4.3`, `xai/grok-4.20-multi-agent-0309`, `xai/grok-4.20-0309-reasoning`, `xai/grok-4.20-0309-non-reasoning`
 
-**Mistral (`mistral/`)** — ES mitināts: `mistral/mistral-large-latest`, `mistral/mistral-medium-3-5`, `mistral/mistral-small-latest`, `mistral/codestral-latest` (Mistral pārtrauc Codestral darbību 2026.12.31.; OmniRoute to noraida ar 410 no šī datuma)
+**Mistral (`mistral/`)** — ES mitināts: `mistral/mistral-large-latest`, `mistral/mistral-medium-3-5` (atkāpjas 2027.04.30.; izmantot `mistral/mistral-large-4`), `mistral/mistral-small-latest`, `mistral/codestral-latest` (Mistral pārtrauc Codestral 2026.12.31.; OmniRoute to noraida ar 410 no šī datuma)
 
 **apjukums (`pplx/`)** — paplašinātā meklēšana: `pplx/sonar-deep-research`, `pplx/sonar-reasoning-pro`, `pplx/sonar-pro`, `pplx/sonar`
 
@@ -684,7 +685,7 @@ Lai iegūtu pilnu atsauci uz vides mainīgo, skatiet [README](../README.md).
 
 **Ollama Cloud (`ollama-cloud/`)** : `ollama-cloud/deepseek-v4-pro`, `ollama-cloud/deepseek-v4-flash`, `ollama-cloud/kimi-k2.6`, `ollama-cloud/glm-5.1`, `ollama-cloud/minimax-m2.7`, `ollama-cloud/gemma4:31b`, `ollama-cloud/qwen3.5:397b`
 
-**Gemini (Google Cloud `gemini/`)** : sinhronizēts tiešraidē ar API taustiņu no Google — bez statiskā saraksta. Pievienojiet atslēgu** Informācijas paneļa → nodrošinātāji** tad izmantojiet** Pieejamie modeļi** lai importētu pašreizējo katalogu (piemēram, `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
+**Gemini (Google Cloud `gemini/`)** : sinhronizēts tiešraidē ar API taustiņu no Google — bez statiska saraksta. Pievienojiet atslēgu** Informācijas paneļa → nodrošinātāji** tad izmantojiet** Pieejamie modeļi** lai importētu pašreizējo katalogu (piemēram, `gemini/gemini-3-pro`, `gemini/gemini-3-flash`).
 
 #### Vertex AI ar lietojumprogrammas noklusējuma akreditācijas datiem
 
@@ -733,6 +734,12 @@ Piezīmes:
 
 - OpenRouter un OpenAI/Anthropic-compatible pakalpojumu sniedzēji tiek pārvaldīti no** Pieejamie modeļi** tikai. Manuāla pievienošana, importēšana un automātiska sinhronizēšana visu zemi vienā pieejamo modeļu sarakstā, tāpēc šiem pakalpojumu sniedzējiem nav atsevišķas pielāgoto modeļu sadaļas.
 - The** Pielāgoti modeļi** sadaļa ir paredzēta pakalpojumu sniedzējiem, kuri neatklāj pārvaldīto pieejamo modeļu importēšanu.
+
+### Iebūvēts Anthropic ar pielāgotu ziņojumu galapunktu
+
+Lai nosūtītu iebūvēto**Anthropic** API atslēgas savienojums, izmantojot vārteju, rediģējiet savienojumu, izvēlieties** Papildu: ignorēt bāzes URL** un ievadiet vārtejas pilno ziņojumu galapunktu, piemēram `https://gateway.example/v1/messages?deployment=blue`. OmniRoute izmanto šo URL pieprasījumiem un savienojuma pārbaudei. Tas pievieno `beta=true` tikai tad, ja vaicājumam nav `beta` parametra, un pārējā vaicājuma daļa tiek atstāta uzrakstīta, tāpēc parakstīts URL turpina darboties. URL, kas netiek parsēts vai kas nav `http` vai `https`, neizpilda pieprasījumu, nevis atgriežas uz `api.anthropic.com`.
+
+Galapunkts attiecas tikai uz API taustiņiem. Claude OAuth marķieris (`sk-ant-oat…`) šajā savienojumā saglabā paša Anthropic galapunktu. Iestatīšanas pilnvaras pieder Claude koda nodrošinātājam, skatiet [sadaļu Claude kods ar `claude setup-token` pilnvaru](../providers/CLAUDE_CODE_SETUP_TOKEN.md).
 
 ### Pielāgoti ar OpenAI saderīgi pakalpojumu sniedzēji
 
@@ -1189,7 +1196,7 @@ Var iestatīt globālos kombinētos noklusējuma iestatījumus** Informācijas p
 
 Nulles latentuma kombinēto optimizāciju var izvēlēties. Aiziet** Nulles latentuma optimizācija** atspējoti, lai novērstu šo latentuma funkciju sacīkšu ar atkāpšanās mērķiem, mērķu izlaišanu, pamatojoties uz TTFT vēsturi, vai atkāpšanās pieprasījumu saspiešanu; Iespējojot to, tiek nodrošināta konfigurēta riska ierobežošana, paredzamās TTFT izlaišanas un proaktīva atkāpšanās saspiešana, lai routing/request precizitāti mainītu uz mazāku aizture latentumu.
 
-Atspējot** Pamatojuma pilnvaras buferis** kad augšupējie pakalpojumu sniedzēji pieprasa stingrus `max_tokens` / `maxOutputTokens` ierobežojumus. Ja tas ir iespējots, kombinētā maršrutēšana tikai palielina argumentācijas modeļa brīvību modeļiem ar zināmu izvades ierobežojumu un atstāj klienta pilnvaras ierobežojumu nemainīgu, ja drošā bufera vērtība pārsniegtu šo ierobežojumu. Ja klienta ierobežojums jau pārsniedz zināmo maksimālo robežu, OmniRoute piespiež to līdz šim ierobežojumam pirms augšupējā pieprasījuma nosūtīšanas.
+Atspējot** Pamatojuma pilnvaras buferis** kad augšupējie pakalpojumu sniedzēji pieprasa stingrus `max_tokens` / `maxOutputTokens` ierobežojumus. Ja tas ir iespējots, kombinētā maršrutēšana tikai palielina argumentācijas modeļa brīvību modeļiem ar zināmu izvades ierobežojumu un atstāj klienta pilnvaras ierobežojumu nemainīgu, ja drošā bufera vērtība pārsniegtu šo ierobežojumu. Ja klienta ierobežojums jau pārsniedz zināmo ierobežojumu, OmniRoute piespiež to līdz šim ierobežojumam pirms augšupējā pieprasījuma nosūtīšanas.
 
 ---
 
@@ -1210,19 +1217,19 @@ Piekļuve, izmantojot** Informācijas panelis → Health** . Reāllaika sistēma
 
 ---
 
-## 🤖 Automātiskā maršrutēšana (bez konfigurācijas)
+## 🤖 automātiskā maršrutēšana (Zero-config)
 
-OmniRoute piegādā **rezultātu virzītu automātisko maršrutētāju**, kas katram pieprasījumam visos savienotajos pakalpojumos izvēlas labāko modeli — nav jāuztur kombinācija. Vienkārši nosūtiet pieprasījumu ar kādu no `auto/*` prefiksiem, un OmniRoute dinamiski izveidos virtuālu kombināciju, novērtējot kandidātus pēc aiztures, izmaksām, panākumu līmeņa, konteksta piemērotības, modeļa atbilstības uzdevumam, neseno kļūmju, kvotas un ķēdes pārtrauktāja stāvokļa.
+OmniRoute kuģi ar a** uz rezultātiem orientēts automātiskais maršrutētājs** kas izvēlas labāko modeli katram pieprasījumam no katra savienotā pakalpojumu sniedzēja — nav jāuztur kombinācija. Vienkārši nosūtiet pieprasījumu ar vienu no `auto/*` prefiksiem, un OmniRoute lidojuma laikā izveidos virtuālu kombināciju, novērtējot kandidātus pēc latentuma, izmaksām, panākumu līmeņa, konteksta atbilstības, modeļa piemērotības uzdevumam, nesenajām kļūmēm, kvotām un ķēdes pārtraucēja stāvokļa.
 
-| Prefikss       | Optimizē šādām vajadzībām                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `auto`         | Līdzsvarots noklusējums (aizture × izmaksas × panākumu līmenis)                                             |
-| `auto/coding`  | Programmēšanas uzdevumi: dod priekšroku Claude, GPT-5, GLM, Kimi, Qwen Coder, DeepSeek programmētājiem      |
-| `auto/cheap`   | Zemākās $/token, pieņem augstāku aizturi                                                                    |
-| `auto/fast`    | Zemākā aizture, ignorē izmaksas                                                                             |
-| `auto/offline` | Tikai lokālie pakalpojumu sniedzēji (Ollama, vLLM, llama.cpp) — noderīgi aizsargātām vidēm                  |
-| `auto/smart`   | Prāta spēja vispirms (Opus, GPT-5 xhigh, R1, GLM 5.1 reasoning)                                             |
-| `auto/lkgp`    | "Pēdējais zināmais labs pakalpojums" — piestiprina pie pēdējā veiksmīgā pakalpojuma, tad izmanto noteikumus |
+| Prefikss       | Optimizē priekš                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auto`         | Līdzsvarots noklusējuma līmenis (latency × izmaksas × panākumu līmenis)                                                                                                   |
+| `auto/coding`  | Kodēšanas uzdevumi: dod priekšroku Claude, GPT-5, GLM, Kimi, Qwen Coder, DeepSeek kodētājiem                                                                              |
+| `auto/cheap`   | Zemākā $/token, pieņem lielāku latentumu                                                                                                                                  |
+| `auto/fast`    | Mazākais latentums, ignorē izmaksas                                                                                                                                       |
+| `auto/offline` | Atbalsta kvotu un tarifu ierobežojuma augstumu (`offline-friendly` pack). Ne tikai lokāli: pieprasījumi joprojām tiek nosūtīti jūsu savienotajiem pakalpojumu sniedzējiem |
+| `auto/smart`   | Sprieduma kvalitāte vispirms (Opus, GPT-5 xhigh, R1, GLM 5.1 argumentācija)                                                                                               |
+| `auto/lkgp`    | "Pēdējais zināmais labs pakalpojumu sniedzējs" — piesprauž pēdējam veiksmīgajam pakalpojumu sniedzējam, pēc tam atgriežas pie noteikumiem                                 |
 
 Piemērs:
 
@@ -1237,7 +1244,7 @@ curl -X POST http://localhost:20128/v1/chat/completions \
   }'
 ```
 
-Automātiskais maršrutētājs ir pilnībā aprakstīts [AUTO-COMBO.md](../routing/AUTO-COMBO.md) — ieskaitot to, kā pielāgot vērtēšanas svarus, bloķēt pakalpojumu sniedzējus un pārbaudīt maršrutēšanas lēmumus sadaļā **Dashboard → Auto Combo**.
+Automātiskais maršrutētājs ir pilnībā aprakstīts [AUTO-COMBO.md](../routing/AUTO-COMBO.md) — ieskaitot to, kā pielāgot punktu skaitu, melnā saraksta nodrošinātājus un pārbaudīt maršrutēšanas lēmumus** Informācijas panelis → Auto Combo** .
 
 ---
 

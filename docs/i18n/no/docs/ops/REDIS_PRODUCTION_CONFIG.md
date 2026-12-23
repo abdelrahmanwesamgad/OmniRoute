@@ -114,11 +114,11 @@ activedefrag yes                     # auto‑defragment when fragmentation >10%
 
 ### 3. Docker Compose Settings
 
-Prod compose (`docker-compose.prod.yml`) bruker `redis:8.6.2-alpine`. Legge til:
+Prod compose (`docker-compose.prod.yml`) bruker `redis:8.8.5-alpine`. Legge til:
 
 ```yaml
 redis:
-  image: redis:8.6.2-alpine
+  image: redis:8.8.5-alpine
   command:
     [
       "redis-server",
@@ -166,7 +166,7 @@ Viktige beregninger å se på:
 
 ### 6. Redis-kompatible servere
 
-Enhver server som brukes her må kjøre Lua-skript: hastighetsbegrenseren er én `EVAL`. På en server uten Lua logger `checkRateLimit()` `[RATE_LIMITER] Redis eval failed, falling back to in-memory rate limiting` og teller per prosess, så hver replika håndhever grensen på egen hånd. Den opt-in delte session-affinity store (`OMNIROUTE_SESSION_AFFINITY_STORE=redis`) leser og oppdaterer også pins med `EVAL`; uten Lua logger den `[SESSION_AFFINITY] Redis error; falling back to SQLite.` og hver replika beholder sine egne pinner. De andre arbeidsbelastningene bruker vanlige kommandoer (`SET ... EX`, `GET`, `DEL`, `MGET`, `EXPIRE`, `INCRBYFLOAT`, hashes og sett), og den semantiske cachens Redis backend sender ingen `FT.*` kommandoer.
+Enhver server som brukes her må kjøre Lua-skript: hastighetsbegrenseren er en `EVAL`. På en server uten Lua logger `checkRateLimit()` `[RATE_LIMITER] Redis eval failed, falling back to in-memory rate limiting` og teller per prosess, så hver replika håndhever grensen på egen hånd. Den opt-in delte session-affinity store (`OMNIROUTE_SESSION_AFFINITY_STORE=redis`) leser og oppdaterer også pins med `EVAL`; uten Lua logger den `[SESSION_AFFINITY] Redis error; falling back to SQLite.` og hver replika beholder sine egne pinner. De andre arbeidsbelastningene bruker vanlige kommandoer (`SET ... EX`, `GET`, `DEL`, `MGET`, `EXPIRE`, `INCRBYFLOAT`, hashes og sett), og den semantiske cachens Redis backend sender ingen `FT.*` kommandoer.
 
 Testet med OmniRoute 3.8.52: KiviDB 1.2.0 med sitt Lua-bilde (`kividb/kividb:v1.2.0-lua`). Hastighetsbegrenseren (inkludert en andre prosess som deler tellerne), auth-cache, kvotelager, oppvarmingskretsbryter, semantisk cache-lager og en `/v1/chat/completions` forespørsel gjennom chat-behandleren besto 18 av de 19 sjekkene som sendes videre på Redis 8.10.3. Den som er forskjellig: `INCRBYFLOAT` lagrer `0.1 + 0.2` som `0.30000000000000004` der Redis lagrer `0.3` ( [kividbio/kividb#387](https://github.com/kividbio/kividb/issues/387) ). Kvotelageret parser begge med `parseFloat`, men de to tallene er forskjellige i de siste sifrene, så en sammenligning som faller nøyaktig på en kvotegrense kan komme annerledes ut. Session-affinity-butikken var ikke en del av den kjøringen. ( [oppsett](https://github.com/kividbio/kividb/blob/master/docs/integrations/omniroute.md), [resultater](https://github.com/kividbio/kividb/tree/master/benchmarks/omniroute-compat) )
 
@@ -197,7 +197,7 @@ flowchart LR
 | `src/lib/db/apiKeys.ts`            | Auth cache — Redis→SQLite fallback                           |
 | `src/lib/quota/redisQuotaStore.ts` | Separat Redis klient for valgfri kvotebutikk                 |
 | `src/lib/quota/storeFactory.ts`    | Bytter mellom `sqlite` og `redis` -kvotedrivere              |
-| `docker-compose.prod.yml`          | Prod Redis beholder (bilde `redis:8.6.2-alpine`)             |
+| `docker-compose.prod.yml`          | Prod Redis beholder (bilde `redis:8.8.5-alpine`)             |
 | `.env.example`                     | Redis env vars dokumentasjon                                 |
 | `src/app/api/local/redis/`         | API ruter for dev container orkestrering                     |
 | `bin/cli/commands/redis.mjs`       | CLI -kommandoer for dev container orkestrering               |

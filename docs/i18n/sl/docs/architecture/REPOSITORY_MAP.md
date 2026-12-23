@@ -8,7 +8,7 @@
 >
 > Uporabite ta zemljevid, da se poiščete po zbirki kode, nato sledite povezavam do namenskih dokumentov. Število datotek prihaja iz `git ls-files` in se spreminja s skoraj vsako izdajo. Obravnavajte jih kot redove velikosti.
 
-## Drevo na najvišji ravni
+## Drevo najvišje ravni
 
 ```
 OmniRoute/
@@ -476,7 +476,7 @@ Pogosto uporabljene vstopne točke:
 
 Popis vrat in pravilniki: [QUALITY_GATES.md](QUALITY_GATES.md).
 
-## `config/` konfiguracija z različico — in stanje vrat
+## `config/` konfiguracija različice — in stanje vrat
 
 | Pot                                      | Namen                                                                                                                                      |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -491,9 +491,8 @@ Popis vrat in pravilniki: [QUALITY_GATES.md](QUALITY_GATES.md).
 | `quality/eslint-suppressions.json`       | Zamrznjena zatiranja ESLint, ki jih uporablja `npm run lint`                                                                               |
 | `quality/gate-manifest.json`             | Gate manifest preveril `scripts/quality/gate-manifest.mjs`                                                                                 |
 | `quality/vitest-exclusions.json`         | Karantenski popis za `vitest.quarantine.config.ts`                                                                                         |
-| `quality/skill-templates/`               | Kanonične predloge SKILL.md preveril `scripts/quality/check-skill-contract.mjs`                                                            |
 | `quality/release-acceptance.schema.json` | Shema dokazov o izdaji in sprejemu — glejte [QUALITY_EVIDENCE_CONTRACT.md](QUALITY_EVIDENCE_CONTRACT.md)                                   |
-| `release/`                               | Usklajevanja dnevnika sprememb in izvorni manifest wreq-js, popis licenc in obvestila                                                      |
+| `release/`                               | Usklajevanja dnevnikov sprememb in izvorni manifest wreq-js, popis licenc in obvestila                                                     |
 
 ## `changelog.d/` — fragmenti dnevnika sprememb
 

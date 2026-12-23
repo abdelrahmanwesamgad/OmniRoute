@@ -4,7 +4,7 @@
 
 ---
 
-> Modell Context Protocol server med 110 verktøy på tvers av ruting, cache, komprimering, minne, ferdigheter, proxy, pool, radar og kontekstkildeoperasjoner.
+> Modell Context Protocol server med 129 verktøy på tvers av ruting, cache, komprimering, minne, ferdigheter, proxy, pool, radar og kontekstkildeoperasjoner.
 >
 > Sannhetens kilde: `open-sse/mcp-server/server.ts` computes** 110 unike verktøy** med `countUniqueMcpTools()`: 45 kanoniske definisjoner (inkludert de seks CCR livssyklusverktøyene, agent-skills-trioen, `omniroute_radar_catalog`, og `omniroute_x_search`), pluss minne (3), ferdigheter (4), GitHub ferdigheter (3), pool (6), gamification (8), plugins (8), Notion (6), Obsidian (22), lokal komprimering (RT.K.on-verktøy)
 
@@ -44,12 +44,14 @@ MCP serveren avslører tre transporter, alle støttet av den samme `createMcpSer
 | Transportere      | Hvor                                        | Når du skal bruke                                           |
 | :---------------- | :------------------------------------------ | :---------------------------------------------------------- |
 | `stdio`           | `open-sse/mcp-server/server.ts`             | IDE -integrasjoner (Claude Desktop, Cursor, etc.)           |
-| `sse`             | `POST/GET /api/mcp/sse` via `httpTransport` | Browser/agent klienter som trenger en hendelsesstrøm        |
+| `sse`             | `POST/GET /api/mcp/sse` via `httpTransport` | Browser/agent -klienter som trenger en hendelsesstrøm       |
 | `streamable-http` | `POST/GET/DELETE /api/mcp/stream`           | HTTP klienter med flere økter (`mcp-session-id` overskrift) |
 
 Den aktive HTTP transporten (`sse` eller `streamable-http`) velges av `mcpTransport` innstillingen. Bytting av transporter stenger eksisterende økter på den andre transporten.
 
 ### Ekstern tilgang (manage-scope bypass)
+
+[Rosebud-elementet og spillverktøyene](../providers/ROSEBUD.md) krever en administrasjonslegitimasjon og en lokal eller LAN -anroper. API nøkkeltilkoblingsbegrensninger gjelder også.
 
 `/api/mcp/*` er i LOCAL_ONLY nivået (`src/server/authz/routeGuard.ts`). Rutevakten gjenkjenner loopback og pålitelige private LAN-kolleger. Andre klienter kan nå transportene når den konfigurerte `/api/mcp/` bypass er aktivert og de presenterer en `Authorization: Bearer <api-key>` med `mcp:connect`, `manage` eller `admin`. En autentisert dashbordøkt kan også tilfredsstille denne forbikjøringen.
 
@@ -69,7 +71,7 @@ curl -i \
   https://your-public-host.example/api/mcp/stream
 ```
 
-En ekstern klient som ikke kan tilfredsstille den aktiverte bypass returnerer `403 LOCAL_ONLY`. Deaktivering av `localOnlyManageScopeBypassEnabled` eller fjerning av `/api/mcp/` prefikset deaktiverer den eksterne rutetilgangen selv for en administrasjonsnøkkel. Søskenprefikset `/api/cli-tools/runtime/*` kan med hensikt ikke omgås — se [Route Guard Tiers — Manage-scope carve-out](../security/ROUTE_GUARD_TIERS.md#manage-scope-carve-out).
+En ekstern klient som ikke kan tilfredsstille den aktiverte forbikoblingen returnerer `403 LOCAL_ONLY`. Deaktivering av `localOnlyManageScopeBypassEnabled` eller fjerning av `/api/mcp/` prefikset deaktiverer den eksterne rutetilgangen selv for en administrasjonsnøkkel. Søskenprefikset `/api/cli-tools/runtime/*` kan med hensikt ikke omgås — se [Route Guard Tiers — Manage-scope carve-out](../security/ROUTE_GUARD_TIERS.md#manage-scope-carve-out).
 
 ### Opprinnelsesvalidering
 
@@ -424,7 +426,7 @@ MCP verktøy-, ledetekst- og ressursregistre kan komprimere beskrivelser på reg
 
 Beskrivelseskomprimering krymper hvert verktøys metadata;** reduksjon av verktøykardinalitet** går ett skritt videre ved å redusere _hvor mange_ verktøy som i det hele tatt annonseres. Annonsering av færre verktøy i `tools/list` manifestet reduserer tokenkostnaden per forespørsel som kundens modell betaler for verktøykatalogen ("lag 5"-komprimering). Implementeringen er et rent, statsløst filter i `open-sse/mcp-server/toolCardinality.ts` (`reduceToolManifest`), koblet inn i registreringssløyfen i `createMcpServer()` (`open-sse/mcp-server/server.ts`).
 
-**Opt-in, av som standard.** Filteret kjører bare når minst én av to miljøvariabler er satt; med ingen av settene annonseres alle 110-verktøyene uendret.
+**Opt-in, av som standard.** Filteret kjører bare når minst én av to miljøvariabler er satt; med ingen av settene annonseres alle 129 verktøyene uendret.
 
 | Variabel         | Modus                                                                                   |
 | :--------------- | :-------------------------------------------------------------------------------------- |
